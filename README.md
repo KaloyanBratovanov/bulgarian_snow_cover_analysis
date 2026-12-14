@@ -1,37 +1,42 @@
-# Motor Insurance Risk Analysis
+# What Makes a Snowy Winter in Bulgaria?
 
 ## Project Overview
 
-This project explores how mathematics and Python can be used to analyze real motor insurance data.
+This project explores how data science and statistical methods can be used to investigate snowy winters in Bulgaria.
 
-Using a dataset of **105,555 insurance records**, the analysis investigates the relationships between vehicle characteristics and insurance premiums, the probability of insurance claims, and the distribution of claim costs.
+Using historical meteorological data from **34 winter seasons (1991–2025)**, the analysis examines the relationships between temperature, Mediterranean cyclone activity, snowfall, and natural snow cover across four Bulgarian ski resorts: Bansko, Borovets, Pamporovo, and Vitosha.
 
-The project was developed as part of the **Math Concepts for Developers** course at SoftUni.
+The project was developed as part of the **Data Science** course at SoftUni.
 
 ## Research Questions
 
-The analysis focuses on four main questions:
+The analysis focuses on five main questions:
 
-1. **How Do Vehicle Characteristics Affect Insurance Premiums?**
-2. **How Does Engine Power Affect Insurance Premiums?**
-3. **How Likely Is an Insurance Claim?**
-4. **What Can We Learn from Insurance Claim Costs?**
+1. **Which Factors Are Associated with Snowfall and Snow Cover Persistence?**
+2. **How Does Mediterranean Cyclone Activity Relate to Snowfall?**
+3. **How Have Winter Temperatures and Snow Conditions Changed Over Time?**
+4. **Which Atmospheric Conditions Are Associated with the Highest Snowfall?**
+5. **Which Ski Resorts Have the Most Reliable Natural Snow Cover?**
 
 ## Methods
 
-The project applies the following mathematical methods:
+The project applies the following data science methods:
 
-- **Linear Algebra:** Multiple linear regression to estimate insurance premiums.
-- **Calculus:** Partial derivatives and definite integrals to analyze the predicted premium function.
-- **Probability:** Claim frequency and conditional probability across driver age groups.
-- **Statistics:** Mean, median, standard deviation, and Pearson correlation.
+- **Data Preparation:** Data cleaning, transformation, aggregation, and validation.
+- **Exploratory Data Analysis:** Comparison of snowfall, snow depth, and snow reliability.
+- **Statistics:** Hypothesis testing, Pearson correlation, ANOVA, and linear regression.
+- **Probability:** Conditional probability of heavy snowfall.
+- **Geographical Analysis:** Cyclone track analysis, distance calculations, and elevation comparison.
+- **Sensitivity Analysis:** Evaluation of different cyclone distance thresholds.
+- **Text Processing:** Tokenization, stopword removal, stemming, frequency analysis, and TF-IDF.
 
 ## Key Findings
 
-- **18.61%** of insurance records had at least one claim.
-- Increasing engine power by 10 units increases the predicted premium by approximately **€10.60**, with other vehicle characteristics held constant.
-- The average annual claim cost per insurance record with positive claim costs was **€825.04**, while the median was **€289.44**.
-- Engine power had the strongest positive correlation with insurance premiums among the three vehicle characteristics examined.
+- Borovets has the most reliable natural snow cover, with approximately **70 days per winter season** with a mean snow depth of at least 30 cm.
+- Pamporovo receives the highest average seasonal snowfall (**157.16 cm**).
+- Mean winter temperatures have increased by approximately **0.66–0.74°C per decade** across the four resorts.
+- Average daily snowfall is approximately **5–6 times higher** on days with nearby Mediterranean cyclones.
+- Cyclone days account for approximately **34–40% of total snowfall**, despite representing only about 9–10.5% of winter days during the cyclone analysis period.
 
 ## Technologies
 
@@ -40,23 +45,41 @@ The project applies the following mathematical methods:
 - NumPy
 - Pandas
 - Matplotlib
+- Seaborn
+- SciPy
+- Cartopy
+- Scikit-learn
+- NLTK
 
-## Dataset
+## Data Sources
 
-The analysis uses the [Motor Insurance Dataset — Mendeley Data](https://doi.org/10.17632/5cxyb5fp4f.2).
+- [Open-Meteo](https://open-meteo.com/en/docs/historical-weather-api) – historical weather and snow depth data.
+- [Zenodo](https://doi.org/10.5281/zenodo.7378600) – Mediterranean cyclone tracks (1979–2020).
+- [Crossref REST API](https://www.crossref.org/) – scientific abstracts.
+- [Nikolov and Dimitrov (2025)](https://doi.org/10.3390/cli13100212) – research on winter temperatures, precipitation, and snow cover in Bulgaria.
+- [Nikolov and Dimitrov (2026)](https://doi.org/10.3390/cli14100220) – research on snow cover depth and duration in the Bulgarian mountains.
 
 ## How to Run
 
 1. Clone or download this repository.
 2. Install the required Python libraries:
+
    ```bash
-   pip install numpy pandas matplotlib notebook
+   pip install -r requirements.txt
    ```
-3. Make sure the dataset is located at:
-   `data/Motor vehicle insurance data.csv`
-4. Open `motor_insurance_risk_analysis.ipynb` in Jupyter Notebook or VS Code.
+
+3. Make sure the `data/` directory contains:
+   - Weather and snow depth CSV files for all four ski resorts.
+   - `data_cyclones/` – Mediterranean cyclone data.
+4. Open `snow_cover_analysis.ipynb` in Jupyter Notebook or VS Code.
 5. Run the notebook cells in order.
+
+The scientific abstracts are automatically retrieved and saved in the `data/scientific_articles/` directory during notebook execution if they are not already available.
 
 ## Conclusion
 
-The analysis demonstrates how mathematical and statistical methods can help identify patterns in insurance premiums, claim probabilities, and claim costs. The results provide a foundation for understanding insurance risk using real data.
+The analysis demonstrates how data science can help identify the meteorological and geographical factors associated with snowy winters in Bulgaria.
+
+Mediterranean cyclone activity combined with low temperatures provides the most favorable observed conditions for snowfall. However, persistent natural snow cover also depends on local temperature conditions and may be influenced by geographical characteristics.
+
+The results provide a better understanding of natural snow reliability and long-term winter climate trends in the Bulgarian mountains.
