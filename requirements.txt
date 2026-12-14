@@ -1,0 +1,13 @@
+numpy
+pandas
+matplotlib
+seaborn
+scipy
+cartopy
+requests
+truststore
+beautifulsoup4
+scikit-learn
+nltk
+notebook
+ipykernel
